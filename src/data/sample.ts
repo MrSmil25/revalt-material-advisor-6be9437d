@@ -12,7 +12,7 @@ export type OrderStep = "po_dp" | "scheduled" | "qc" | "shipped" | "paid";
 export interface Order { id: string; quote_id: string; batch_id: string; current_step: OrderStep }
 export interface Payment { id: string; order_id: string; kind: "down_payment" | "balance"; status: "paid" | "pending" }
 export interface Batch { id: string; order_id: string; route: { label: string; origin: boolean }[] }
-export interface QcCheck { id: string; batch_id: string; point: 1 | 2 | 3 | 4; title: string; checks: string; done: boolean }
+export interface QcCheck { id: string; batch_id: string; point: 1 | 2 | 3 | 4; title: string; checks: string; done: boolean; checked_at?: string }
 
 export const contacts: Contact[] = [{ id: "c1", name: "Andi", role: "Kontraktor fit-out" }];
 
@@ -56,8 +56,18 @@ export const batches: Batch[] = [{
 }];
 
 export const qc_checks: QcCheck[] = [
-  { id: "qc1", batch_id: "RVT-B-0007", point: 1, title: "Serat masuk", checks: "kadar air, kebersihan, ukuran", done: false },
-  { id: "qc2", batch_id: "RVT-B-0007", point: 2, title: "Pencampuran", checks: "rasio serat : semen, aditif", done: false },
-  { id: "qc3", batch_id: "RVT-B-0007", point: 3, title: "Setelah curing", checks: "dimensi, tebal, cacat permukaan", done: false },
-  { id: "qc4", batch_id: "RVT-B-0007", point: 4, title: "Sebelum kirim", checks: "uji sampel per batch", done: false },
+  { id: "qc1", batch_id: "RVT-B-0007", point: 1, title: "Serat masuk", checks: "kadar air, kebersihan, ukuran", done: true, checked_at: "2027-09-02" },
+  { id: "qc2", batch_id: "RVT-B-0007", point: 2, title: "Pencampuran", checks: "rasio serat : semen, aditif", done: true, checked_at: "2027-09-06" },
+  { id: "qc3", batch_id: "RVT-B-0007", point: 3, title: "Setelah curing", checks: "dimensi, tebal, cacat permukaan", done: true, checked_at: "2027-09-13" },
+  { id: "qc4", batch_id: "RVT-B-0007", point: 4, title: "Sebelum kirim", checks: "uji sampel per batch", done: true, checked_at: "2027-09-16" },
 ];
+
+/** Tracker screen sample state: steps 1–4 done, Pelunasan active. */
+export const tracker_sample = {
+  order_id: "RVT-PO-0031",
+  current_step: "paid" as OrderStep,
+  partner_factory: "Pabrik mitra · Sumatera Utara (contoh)",
+  shipped_at: "2027-09-18",
+};
+
+export const SAMPLE_VA_NUMBER = "8808 0031 0000 0142";
